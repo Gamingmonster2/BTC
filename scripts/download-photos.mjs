@@ -73,6 +73,21 @@ const PHOTOS = [
     id: 7722849,
     url: "https://images.pexels.com/photos/7722849/pexels-photo-7722849.jpeg",
   },
+  {
+    slug: "kmer-counter-guide",
+    id: 25626516,
+    url: "https://images.pexels.com/photos/25626516/pexels-photo-25626516/free-photo-of-molecular-model-graphic-design.jpeg",
+  },
+  {
+    slug: "restriction-finder-guide",
+    id: 25626509,
+    url: "https://images.pexels.com/photos/25626509/pexels-photo-25626509/free-photo-of-graphic-design-of-molecular-models.jpeg",
+  },
+  {
+    slug: "fasta-stats-guide",
+    id: 13014240,
+    url: "https://images.pexels.com/photos/13014240/pexels-photo-13014240.jpeg",
+  },
 ];
 
 for (const photo of PHOTOS) {

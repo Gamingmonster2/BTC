@@ -4,8 +4,11 @@ import {
   BookOpenIcon,
   BrainCircuitIcon,
   DnaIcon,
+  FileTextIcon,
   FlaskConicalIcon,
+  Grid3X3Icon,
   ScanLineIcon,
+  ScissorsIcon,
   SparklesIcon,
   ThermometerIcon,
 } from "lucide-react";
@@ -41,7 +44,15 @@ export async function generateMetadata() {
 }
 
 const FEATURE_ICONS = [FlaskConicalIcon, BookOpenIcon, SparklesIcon];
-const TOOL_ICONS = [DnaIcon, ThermometerIcon, ScanLineIcon, BrainCircuitIcon];
+const TOOL_ICONS = [
+  DnaIcon,
+  ThermometerIcon,
+  ScanLineIcon,
+  BrainCircuitIcon,
+  Grid3X3Icon,
+  ScissorsIcon,
+  FileTextIcon,
+];
 
 const HOW_IMAGES = [
   "/art/step-paste.svg",

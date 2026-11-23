@@ -10,12 +10,18 @@ import { dnaVsRna } from "./dna-vs-rna";
 import { kmersAndMotifs } from "./kmers-and-motifs";
 import { aiInBioinformatics } from "./ai-in-bioinformatics";
 import { bioinformaticsGlossary } from "./bioinformatics-glossary";
+import { kmerCounterGuide } from "./kmer-counter-guide";
+import { restrictionFinderGuide } from "./restriction-finder-guide";
+import { fastaStatsGuide } from "./fasta-stats-guide";
 
 /**
  * All published articles, newest first.
  * Add a new article by creating a file next to this one and appending it here.
  */
 export const ARTICLES: Article[] = [
+  kmerCounterGuide,
+  restrictionFinderGuide,
+  fastaStatsGuide,
   geneticCodeBasics,
   dnaVsRna,
   kmersAndMotifs,

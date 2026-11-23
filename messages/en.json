@@ -63,7 +63,7 @@
       },
       {
         "title": "Pick a tool",
-        "description": "DNA analyzer, Tm calculator, ORF finder, or the protein feature extractor — each one names the formula it uses."
+        "description": "DNA analyser, Tm calculator, k-mer counter, or any of the other browser tools — each one names the formula it uses."
       },
       {
         "title": "Read the result",
@@ -86,7 +86,7 @@
     ],
     "stats": [
       {
-        "value": 4,
+        "value": 7,
         "suffix": "",
         "label": "Free tools"
       },
@@ -101,7 +101,7 @@
         "label": "Languages: Arabic and English"
       },
       {
-        "value": 6,
+        "value": 14,
         "suffix": "",
         "label": "Bilingual articles"
       }
@@ -159,6 +159,21 @@
         "name": "Protein Feature Extractor",
         "description": "Biochemical descriptors and an AI-ready numeric feature vector from a protein sequence.",
         "href": "/tools/protein-features"
+      },
+      {
+        "name": "K-mer frequency counter",
+        "description": "Rank overlapping DNA or protein words of length k with exact counts and frequencies.",
+        "href": "/tools/kmer-counter"
+      },
+      {
+        "name": "Restriction site finder",
+        "description": "Find recognition sites of five common enzymes and see where each one cuts.",
+        "href": "/tools/restriction-finder"
+      },
+      {
+        "name": "FASTA record statistics",
+        "description": "Parse multi-record FASTA files and get length, GC content and a clean 60-column copy.",
+        "href": "/tools/fasta-stats"
       }
     ]
   },
@@ -356,5 +371,95 @@
       "downloadCsv": "Download CSV"
     },
     "note": "Values are computed from the primary sequence only: mass from average residue masses, GRAVY from Kyte-Doolittle, pI from an iterative charge model, and the extinction coefficient from Pace 1995. The tool does not predict secondary structure, does not compute an instability index (it needs the 400-entry dipeptide table), and does not model post-translational modifications."
+  },
+  "kmer": {
+    "title": "K-mer frequency counter",
+    "description": "Count every overlapping word of length k in a DNA or protein sequence and rank the most frequent ones.",
+    "imageAlt": "Abstract molecular model with connected spheres representing repeated short sequence words",
+    "inputLabel": "Sequence",
+    "inputPlaceholder": "Paste a DNA or protein sequence here…",
+    "alphabetLabel": "Sequence type",
+    "alphabetDna": "DNA",
+    "alphabetProtein": "Protein",
+    "kLabel": "Word length (k)",
+    "mergeLabel": "Merge reverse complements (DNA only)",
+    "analyze": "Count k-mers",
+    "clear": "Clear",
+    "errors": {
+      "title": "Could not analyse the sequence",
+      "empty": "Enter a sequence first.",
+      "invalid": "Unsupported characters. Use A/C/G/T for DNA, or the twenty standard amino acids for proteins.",
+      "tooShort": "The sequence is shorter than the selected word length.",
+      "tooLong": "The sequence is longer than 20,000 characters. Extract the region you need first."
+    },
+    "results": {
+      "title": "Most frequent k-mers",
+      "total": "Windows counted",
+      "distinct": "Distinct words",
+      "kmer": "Word",
+      "count": "Count",
+      "frequency": "Share",
+      "none": "No complete window of this length was found."
+    },
+    "note": "Counting is literal and uses A/C/G/T only for DNA or the twenty standard amino acids for proteins. Merging reverse complements makes counts strand-independent. Up to 25 words are shown."
+  },
+  "restriction": {
+    "title": "Restriction site finder",
+    "description": "Locate recognition sites of common restriction enzymes in a DNA sequence and show where each enzyme cuts.",
+    "imageAlt": "Abstract molecular models with spheres and bonds representing recognition sites in a sequence",
+    "inputLabel": "DNA sequence",
+    "inputPlaceholder": "Paste a DNA sequence here — A, C, G, T",
+    "enzymesLabel": "Enzymes",
+    "find": "Find sites",
+    "clear": "Clear",
+    "errors": {
+      "title": "Could not search the sequence",
+      "empty": "Enter a sequence first.",
+      "invalid": "Unsupported characters. Use A, C, G and T only.",
+      "tooShort": "The sequence is too short — at least 6 bases are required.",
+      "tooLong": "The sequence is longer than 50,000 bases.",
+      "noEnzyme": "Select at least one enzyme."
+    },
+    "results": {
+      "title": "Matching sites",
+      "count": "Sites found: {count}",
+      "none": "No recognition site matched the selected enzymes.",
+      "enzyme": "Enzyme",
+      "site": "Recognition site",
+      "position": "Site start (1-based)",
+      "end": "Site end",
+      "cutAfter": "Cut after base"
+    },
+    "note": "Every listed recognition site is palindromic, so searching the top strand is enough. The tool does not model methylation, reaction conditions or star activity, and does not predict digestion efficiency."
+  },
+  "fasta": {
+    "title": "FASTA record statistics",
+    "description": "Parse a multi-record FASTA file in your browser and get per-record length, GC content and a clean 60-column copy.",
+    "imageAlt": "Abstract geometric cubes and spheres representing organised sequence records",
+    "inputLabel": "FASTA text",
+    "inputPlaceholder": ">seq1\nATGGCC...\n>seq2\nGGGCCC...",
+    "analyze": "Parse FASTA",
+    "clear": "Clear",
+    "example": "Load example",
+    "errors": {
+      "title": "Could not parse the file",
+      "empty": "Enter FASTA text first.",
+      "noHeader": "The text must start with a > header before any sequence.",
+      "noSequence": "One of the records has no sequence.",
+      "tooLong": "The file is larger than 1,000,000 bases.",
+      "tooMany": "The file contains more than 500 records."
+    },
+    "results": {
+      "title": "Records",
+      "records": "Records",
+      "bases": "Total bases",
+      "gc": "Combined GC",
+      "name": "Record",
+      "length": "Length",
+      "gcColumn": "GC %",
+      "ambiguous": "Ambiguous",
+      "clean": "Normalised FASTA (60 columns)"
+    },
+    "note": "Whitespace and line numbers are removed and headers are preserved as-is. Characters other than A/C/G/T are counted as ambiguous. The analysis is arithmetic only, checks no biological validity, and uploads nothing to a server."
   }
 }

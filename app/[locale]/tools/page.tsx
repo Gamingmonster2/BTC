@@ -3,7 +3,10 @@ import {
   ArrowRightIcon,
   BrainCircuitIcon,
   DnaIcon,
+  FileTextIcon,
+  Grid3X3Icon,
   ScanLineIcon,
+  ScissorsIcon,
   ThermometerIcon,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -22,7 +25,15 @@ import { webPageJsonLd } from "@/lib/structured-data";
 
 type ToolEntry = { name: string; description: string; href: string };
 
-const TOOL_ICONS = [DnaIcon, ThermometerIcon, ScanLineIcon, BrainCircuitIcon];
+const TOOL_ICONS = [
+  DnaIcon,
+  ThermometerIcon,
+  ScanLineIcon,
+  BrainCircuitIcon,
+  Grid3X3Icon,
+  ScissorsIcon,
+  FileTextIcon,
+];
 
 export async function generateMetadata() {
   const t = await getTranslations("tools");
@@ -85,6 +96,9 @@ export default async function ToolsPage() {
                   | "/tools/primer-tm"
                   | "/tools/orf-finder"
                   | "/tools/protein-features"
+                  | "/tools/kmer-counter"
+                  | "/tools/restriction-finder"
+                  | "/tools/fasta-stats"
               }
             >
               <Card className="card-lift h-full hover:border-brand/40">
